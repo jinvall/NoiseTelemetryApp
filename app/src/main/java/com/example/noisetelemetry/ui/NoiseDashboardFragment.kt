@@ -1,7 +1,5 @@
 package com.example.noisetelemetry.ui
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,7 +14,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.noisetelemetry.R
 import com.example.noisetelemetry.databinding.FragmentNoiseDashboardBinding
 import com.example.noisetelemetry.ui.viewmodel.NoiseDashboardViewModel
-import com.example.noisetelemetry.ui.viewmodel.NoiseDashboardViewModelFactory
+import com.example.noisetelemetry.ui.viewmodel.factory.NoiseDashboardViewModelFactory
+import androidx.fragment.app.viewModels
 import kotlinx.coroutines.launch
 
 class NoiseDashboardFragment : Fragment() {
@@ -81,12 +80,12 @@ class NoiseDashboardFragment : Fragment() {
 
     private fun requestPermissions() {
         val required = arrayOf(
-            Manifest.permission.RECORD_AUDIO,
-            Manifest.permission.CAMERA,
-            Manifest.permission.ACCESS_FINE_LOCATION
+            android.Manifest.permission.RECORD_AUDIO,
+            android.Manifest.permission.CAMERA,
+            android.Manifest.permission.ACCESS_FINE_LOCATION
         )
         val missing = required.filter {
-            ContextCompat.checkSelfPermission(requireContext(), it) != PackageManager.PERMISSION_GRANTED
+            androidx.core.content.ContextCompat.checkSelfPermission(requireContext(), it) != android.content.pm.PackageManager.PERMISSION_GRANTED
         }
         if (missing.isNotEmpty()) {
             permissionLauncher.launch(missing.toTypedArray())

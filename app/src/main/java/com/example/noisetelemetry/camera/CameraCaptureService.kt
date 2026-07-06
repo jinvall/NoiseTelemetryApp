@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import com.example.noisetelemetry.camera.buffer.CameraFrameBuffer
 import kotlinx.coroutines.*
+import kotlin.coroutines.suspendCoroutine
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -35,7 +36,7 @@ class CameraCaptureService(
     private suspend fun getCameraProvider(): ProcessCameraProvider = suspendCoroutine { cont ->
         val providerFuture = ProcessCameraProvider.getInstance(context)
         providerFuture.addListener({
-            cont.resume(providerFuture.get())
+            cont.resumeWith(Result.success(providerFuture.get()))
         }, ContextCompat.getMainExecutor(context))
     }
 

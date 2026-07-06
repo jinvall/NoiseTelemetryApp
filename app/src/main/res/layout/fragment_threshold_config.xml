@@ -39,14 +39,12 @@
                 android:text="Threshold (dB)"
                 android:layout_marginBottom="8dp" />
 
-            <com.google.android.material.slider.Slider
+            <SeekBar
                 android:id="@+id/slider_threshold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:valueFrom="20"
-                app:valueTo="100"
-                app:stepSize="1"
-                app:value="60"
+                android:max="100"
+                android:progress="60"
                 android:layout_marginBottom="16dp" />
 
             <TextView

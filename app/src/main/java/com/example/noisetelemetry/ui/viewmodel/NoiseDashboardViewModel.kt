@@ -14,9 +14,12 @@ import com.example.noisetelemetry.logging.storage.FileStorageManager
 import com.example.noisetelemetry.logging.csv.CsvLogWriter
 import com.example.noisetelemetry.ui.thresholds.ThresholdRepository
 import com.example.noisetelemetry.ui.settings.OverlayRepository
+import com.example.noisetelemetry.ui.settings.OverlayConfig
+import com.example.noisetelemetry.camera.metadata.ImageOverlayRenderer
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import java.io.File
 import kotlin.math.pow
@@ -55,9 +58,9 @@ class NoiseDashboardViewModel(application: Application) : AndroidViewModel(appli
             combine(
                 thresholdRepo.profileFlow,
                 overlayRepo.overlayFlow
-            ) { profile, overlay ->
-                profile to overlay
-            }.collect { (profile, _) ->
+            ) { profile, _ ->
+                profile
+            }.collect { profile ->
                 if (profile.isEnabled) {
                     rmsDetector.reset()
                 }

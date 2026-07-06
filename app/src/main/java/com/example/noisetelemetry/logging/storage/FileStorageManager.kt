@@ -1,5 +1,6 @@
 package com.example.noisetelemetry.logging.storage
 
+import com.example.noisetelemetry.camera.metadata.OccurrenceMetadata
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*

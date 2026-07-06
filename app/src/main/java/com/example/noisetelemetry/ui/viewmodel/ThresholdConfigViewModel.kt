@@ -6,6 +6,7 @@ import com.example.noisetelemetry.ui.thresholds.ThresholdProfile
 import com.example.noisetelemetry.ui.thresholds.ThresholdRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class ThresholdConfigViewModel(private val repository: ThresholdRepository) : ViewModel() {

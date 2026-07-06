@@ -5,6 +5,7 @@ import com.example.noisetelemetry.camera.buffer.CameraFrameBuffer
 import com.example.noisetelemetry.camera.metadata.OccurrenceMetadata
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class CameraReviewViewModel : ViewModel() {
     private val frameBuffer = CameraFrameBuffer(30)

@@ -1,3 +1,5 @@
+package com.example.noisetelemetry.ui.thresholds
+
 data class ThresholdProfile(
     val id: String,
     val name: String,

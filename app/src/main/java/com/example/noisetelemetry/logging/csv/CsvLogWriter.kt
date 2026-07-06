@@ -1,6 +1,7 @@
 package com.example.noisetelemetry.logging.csv
 
 import com.example.noisetelemetry.camera.metadata.OccurrenceMetadata
+import com.example.noisetelemetry.logging.storage.FileStorageManager
 
 class CsvLogWriter(private val storageManager: FileStorageManager) {
     private var currentDay: String = ""

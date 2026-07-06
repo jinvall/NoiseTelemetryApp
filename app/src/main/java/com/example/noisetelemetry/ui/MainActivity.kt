@@ -3,6 +3,7 @@ package com.example.noisetelemetry.ui
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.noisetelemetry.R
+import com.example.noisetelemetry.ui.settings.SettingsFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {

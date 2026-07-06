@@ -5,17 +5,20 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.noisetelemetry.R
 import com.example.noisetelemetry.databinding.FragmentSettingsBinding
 import com.example.noisetelemetry.ui.viewmodel.SettingsViewModel
+import com.example.noisetelemetry.ui.viewmodel.factory.NoiseDashboardViewModelFactory
+import kotlinx.coroutines.launch
 
 class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: SettingsViewModel by viewModels { SettingsViewModelFactory(requireActivity().application) }
+    private val viewModel: SettingsViewModel by viewModels { NoiseDashboardViewModelFactory(requireActivity().application) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
@@ -41,9 +44,13 @@ class SettingsFragment : Fragment() {
         binding.switchShowLocation.setOnCheckedChangeListener { _, checked ->
             viewModel.setShowLocation(checked)
         }
-        binding.seekQuality.addOnChangeListener { _, value, _ ->
-            viewModel.setJpegQuality(value.toInt())
-        }
+        binding.seekQuality.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+                viewModel.setJpegQuality(progress)
+            }
+            override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {}
+        })
     }
 
     override fun onDestroyView() {

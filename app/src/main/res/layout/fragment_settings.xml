@@ -56,14 +56,13 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp" />
 
-            <com.google.android.material.slider.Slider
+            <SeekBar
                 android:id="@+id/seek_quality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:valueFrom="50"
-                app:valueTo="100"
-                app:stepSize="5"
-                app:value="90" />
+                android:max="100"
+                android:progress="90"
+                android:layout_marginTop="8dp" />
 
             <TextView
                 android:id="@+id/tv_quality_value"

@@ -8,7 +8,8 @@ import com.example.noisetelemetry.camera.buffer.CameraFrameBuffer
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
-import java.io.File
+import com.example.noisetelemetry.logging.storage.FileStorageManager
+import com.example.noisetelemetry.logging.csv.CsvLogWriter
 
 class TelemetryLogger(
     private val audioConfig: AudioConfig,
@@ -37,7 +38,7 @@ class TelemetryLogger(
         return (20 * kotlin.math.log10(clamped.toDouble())).toFloat()
     }
 
-    fun dbToLinear(db: Float): Float = kotlin.math.pow(10.0, (db / 20.0)).toFloat()
+    fun dbToLinear(db: Float): Float = java.lang.Math.pow(10.0, db / 20.0).toFloat()
 
     fun emitTrigger(maxRmsLinear: Float, thresholdDb: Float, notes: String = "") {
         val metadata = OccurrenceMetadata(

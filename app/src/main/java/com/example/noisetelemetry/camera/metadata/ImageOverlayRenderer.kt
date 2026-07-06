@@ -2,6 +2,7 @@ package com.example.noisetelemetry.camera.metadata
 
 import android.graphics.*
 import android.media.ExifInterface
+import com.example.noisetelemetry.ui.settings.OverlayConfig
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
@@ -52,9 +53,6 @@ class ImageOverlayRenderer(private val overlayConfig: OverlayConfig) {
             exif.setAttribute(ExifInterface.TAG_USER_COMMENT, metadata.toCsvRow())
             exif.setAttribute(ExifInterface.TAG_SOFTWARE, "NoiseTelemetryApp v1.0")
             exif.setAttribute(ExifInterface.TAG_DATETIME, SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).format(Date(metadata.timestamp)))
-            metadata.latitude?.let { lat ->
-                exif.setLatLong(lat, metadata.longitude ?: 0.0)
-            }
             exif.saveAttributes()
         } catch (e: Exception) {
             // EXIF write failure - image still saved

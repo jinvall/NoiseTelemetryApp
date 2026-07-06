@@ -30,6 +30,7 @@ class AudioCaptureService(
     var isTriggered: Boolean = false
         private set
 
+    @SuppressLint("MissingPermission")
     fun start() {
         if (isCapturing) return
         isCapturing = true

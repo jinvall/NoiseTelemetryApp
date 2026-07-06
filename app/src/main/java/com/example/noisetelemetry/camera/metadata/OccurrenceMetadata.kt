@@ -1,3 +1,5 @@
+package com.example.noisetelemetry.camera.metadata
+
 data class OccurrenceMetadata(
     val id: String = java.util.UUID.randomUUID().toString(),
     val timestamp: Long = System.currentTimeMillis(),
